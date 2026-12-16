@@ -6,6 +6,7 @@ import com.jptech.reservas.model.Usuario;
 import com.jptech.reservas.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -31,5 +32,16 @@ public class UsuarioService {
                 .map(UsuarioResponse::new)
                 .toList();
     }
+
+    @Transactional
+    public UsuarioResponse atualizaUsuario(UsuarioRequest dto, Long id){
+        var usuario = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Usuario não encontrado"));
+
+        usuario.atualizar(dto.nome());
+        return new UsuarioResponse(usuario);
+    }
+
+
 }
 
