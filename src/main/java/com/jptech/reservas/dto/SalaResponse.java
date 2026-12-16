@@ -1,9 +1,9 @@
-package com.jptech.reservas.dtos;
+package com.jptech.reservas.dto;
 
 import com.jptech.reservas.model.Sala;
 
-public record SalaDto(Long id, Integer capacidade, boolean ativa) {
-    SalaDto(Sala sala){
+public record SalaResponse(Long id, Integer capacidade, boolean ativa) {
+    public SalaResponse(Sala sala){
         this(sala.getId(), sala.getCapacidade(), sala.isAtiva());
     }
 }

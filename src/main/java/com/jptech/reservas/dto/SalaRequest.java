@@ -1,4 +1,8 @@
 package com.jptech.reservas.dto;
 
-public record SalaRequest() {
+
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
+public record SalaRequest(@NotNull @Positive Integer capacidade) {
 }
