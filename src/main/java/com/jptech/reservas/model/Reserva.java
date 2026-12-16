@@ -61,7 +61,8 @@ public class Reserva {
         if (this.status == StatusReserva.CANCELADA) {
             throw new ValidacaoException("A reserva já está cancelada");
         }
-
+        //Evita cancelamento de reserva ja cancelada
+        //Cancela reserva ativa
         this.status = StatusReserva.CANCELADA;
     }
 
