@@ -8,6 +8,8 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDateTime;
+import java.util.Collection;
+import java.util.List;
 
 public interface ReservaRepository extends JpaRepository<Reserva, Long> {
     @Query("""
@@ -23,4 +25,6 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
                            @Param("fim") LocalDateTime fim,
                            @Param("inicio") LocalDateTime inicio
     );
+
+    List<Reserva> findAllByOrderByIdAsc();
 }
