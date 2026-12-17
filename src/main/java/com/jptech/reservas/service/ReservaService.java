@@ -10,6 +10,9 @@ import com.jptech.reservas.repository.SalaRepository;
 import com.jptech.reservas.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 public class ReservaService {
@@ -23,7 +26,9 @@ public class ReservaService {
     @Autowired
     private UsuarioRepository usuarioRepo;
 
-    public ReservaResponse reservar(ReservaRequest dto){
+    @Transactional  // a checagem de conflito e o save rodam na mesma transação, para a reserva
+    // ser criada por inteiro ou não ser criada.
+    public ReservaResponse reservar(ReservaRequest dto) {
         var sala = salaRepo.findById(dto.salaId())
                 .orElseThrow(() -> new RuntimeException("Sala não encontrada"));
 
@@ -34,11 +39,35 @@ public class ReservaService {
 
         var existe = reservaRepo.existeConflito(sala.getId(), StatusReserva.CANCELADA, dto.fim(), dto.inicio());
 
-        if(existe){
+        if (existe) {
             throw new ValidacaoException("Sala com reserva ativa nesse periodo");
         }
 
         return new ReservaResponse(reservaRepo.save(reserva));
+    }
+
+    public ReservaResponse buscarReserva(Long id) {
+        var reserva = reservaRepo.findById(id)
+                .orElseThrow(() -> new ValidacaoException("Reserva não encontrada"));
+        return new ReservaResponse(reserva);
+    }
+
+    public List<ReservaResponse> listarReservas() {
+        return reservaRepo.findAll()
+                .stream()
+                .map(ReservaResponse::new)
+                .toList();
+    }
+
+    @Transactional // a mudança de status é gravada ao fim da transação,
+                  // sem precisar chamar save. Sem a transação, o cancelamento não seria persistido.
+    public ReservaResponse cancelarReserva(Long id) {
+        var reserva = reservaRepo.findById(id)
+                .orElseThrow(() -> new ValidacaoException("Reserva não encontrada"));
+
+        reserva.cancelarReserva();
+
+        return new ReservaResponse(reserva);
     }
 }
 
