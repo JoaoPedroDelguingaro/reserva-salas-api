@@ -32,7 +32,8 @@ public class SalaService {
                 .toList();
     }
 
-    @Transactional
+    @Transactional // a mudança de status é gravada ao fim da transação ,
+                  // sem precisar chamar save. Sem a transação, a desativação não seria persistido.
     public String desativarSala(Long id) {
         var sala = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Sala não encontrada"));
@@ -41,7 +42,8 @@ public class SalaService {
         return "Sala " + id + " desativada.";
     }
 
-    @Transactional
+    @Transactional // a mudança de status é gravada ao fim da transação ,
+                  // sem precisar chamar save. Sem a transação, o reativação não seria persistido.
     public String reativarSala(Long id) {
         var sala = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Sala não encontrada"));
