@@ -2,13 +2,11 @@ package com.jptech.reservas.repository;
 
 import com.jptech.reservas.model.Reserva;
 import com.jptech.reservas.model.StatusReserva;
-import jakarta.validation.constraints.NotNull;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDateTime;
-import java.util.Collection;
 import java.util.List;
 
 public interface ReservaRepository extends JpaRepository<Reserva, Long> {

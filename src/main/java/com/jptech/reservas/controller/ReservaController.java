@@ -5,6 +5,9 @@ import com.jptech.reservas.dto.ReservaResponse;
 import com.jptech.reservas.service.ReservaService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -25,9 +28,8 @@ public class ReservaController {
     }
 
     @GetMapping
-    public ResponseEntity<List<ReservaResponse>> listar(){
-        var response = service.listarReservas();
-        return ResponseEntity.ok(response);
+    public Page<ReservaResponse> listar(@PageableDefault(size = 10, sort = "id") Pageable pageable) {
+        return service.listarReservas(pageable);
     }
 
     @GetMapping("/{id}")
