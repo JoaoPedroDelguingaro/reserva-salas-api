@@ -2,6 +2,7 @@ package com.jptech.reservas.service;
 
 import com.jptech.reservas.dto.ReservaRequest;
 import com.jptech.reservas.dto.ReservaResponse;
+import com.jptech.reservas.exception.NaoEncontradoException;
 import com.jptech.reservas.exception.ValidacaoException;
 import com.jptech.reservas.model.Reserva;
 import com.jptech.reservas.model.StatusReserva;
@@ -30,10 +31,10 @@ public class ReservaService {
     // ser criada por inteiro ou não ser criada.
     public ReservaResponse reservar(ReservaRequest dto) {
         var sala = salaRepo.findById(dto.salaId())
-                .orElseThrow(() -> new RuntimeException("Sala não encontrada"));
+                .orElseThrow(() -> new NaoEncontradoException("Sala não encontrada"));
 
         var usuario = usuarioRepo.findById(dto.usuarioId())
-                .orElseThrow(() -> new RuntimeException("Usuario não encontrado"));
+                .orElseThrow(() -> new NaoEncontradoException("Usuario não encontrado"));
 
         var reserva = new Reserva(usuario, sala, dto.inicio(), dto.fim());
 
@@ -63,7 +64,7 @@ public class ReservaService {
                   // sem precisar chamar save. Sem a transação, o cancelamento não seria persistido.
     public ReservaResponse cancelarReserva(Long id) {
         var reserva = reservaRepo.findById(id)
-                .orElseThrow(() -> new ValidacaoException("Reserva não encontrada"));
+                .orElseThrow(() -> new NaoEncontradoException( "Reserva não encontrada"));
 
         reserva.cancelarReserva();
 
