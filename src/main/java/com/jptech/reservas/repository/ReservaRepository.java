@@ -27,4 +27,8 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
     );
 
     List<Reserva> findAllByOrderByIdAsc();
+
+    boolean existsBySalaId(Long id);
+
+    boolean existsByUsuarioId(Long id);
 }
