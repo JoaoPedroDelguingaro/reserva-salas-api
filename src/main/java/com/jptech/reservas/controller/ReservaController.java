@@ -3,6 +3,7 @@ package com.jptech.reservas.controller;
 import com.jptech.reservas.dto.ReservaRequest;
 import com.jptech.reservas.dto.ReservaResponse;
 import com.jptech.reservas.service.ReservaService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,7 +19,7 @@ public class ReservaController {
     private ReservaService service;
 
     @PostMapping
-    public ResponseEntity<ReservaResponse> reservar(ReservaRequest dto){
+    public ResponseEntity<ReservaResponse> reservar(@RequestBody @Valid ReservaRequest dto){
         var response = service.reservar(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
