@@ -6,8 +6,8 @@ import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDateTime;
 
-public record ReservaRequest(@NotNull Usuario usuario,
-                             @NotNull Sala sala,
+public record ReservaRequest(@NotNull Long usuarioId,
+                             @NotNull Long salaId,
                              @NotNull LocalDateTime inicio,
                              @NotNull LocalDateTime fim) {
 }
