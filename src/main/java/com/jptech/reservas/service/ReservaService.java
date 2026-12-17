@@ -10,6 +10,8 @@ import com.jptech.reservas.repository.ReservaRepository;
 import com.jptech.reservas.repository.SalaRepository;
 import com.jptech.reservas.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -53,11 +55,8 @@ public class ReservaService {
         return new ReservaResponse(reserva);
     }
 
-    public List<ReservaResponse> listarReservas() {
-        return reservaRepo.findAllByOrderByIdAsc()
-                .stream()
-                .map(ReservaResponse::new)
-                .toList();
+    public Page<ReservaResponse> listarReservas(Pageable pageable) {
+        return reservaRepo.findAll(pageable).map(ReservaResponse::new);
     }
 
     @Transactional // a mudança de status é gravada ao fim da transação,

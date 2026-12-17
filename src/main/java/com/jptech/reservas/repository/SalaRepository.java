@@ -1,6 +1,5 @@
 package com.jptech.reservas.repository;
 
-import com.jptech.reservas.model.Reserva;
 import com.jptech.reservas.model.Sala;
 import org.springframework.data.jpa.repository.JpaRepository;
 
