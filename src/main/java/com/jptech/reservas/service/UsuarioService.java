@@ -2,6 +2,7 @@ package com.jptech.reservas.service;
 
 import com.jptech.reservas.dto.UsuarioRequest;
 import com.jptech.reservas.dto.UsuarioResponse;
+import com.jptech.reservas.exception.NaoEncontradoException;
 import com.jptech.reservas.exception.ValidacaoException;
 import com.jptech.reservas.model.Usuario;
 import com.jptech.reservas.repository.ReservaRepository;
@@ -27,7 +28,7 @@ public class UsuarioService {
 
     public UsuarioResponse buscarUsuario(Long id) {
         var usuario = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Usuario não encontrado"));
+                .orElseThrow(() -> new NaoEncontradoException("Usuario não encontrado"));
         return new UsuarioResponse(usuario);
     }
 
@@ -42,7 +43,7 @@ public class UsuarioService {
     // sem precisar chamar save. Sem a transação, o nome alterado não seria persistido.
     public UsuarioResponse atualizaUsuario(UsuarioRequest dto, Long id) {
         var usuario = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Usuario não encontrado"));
+                .orElseThrow(() -> new NaoEncontradoException("Usuario não encontrado"));
 
         usuario.atualizar(dto.nome());
         return new UsuarioResponse(usuario);
@@ -51,7 +52,7 @@ public class UsuarioService {
     @Transactional //garante que checagem e o delete rodem juntos
     public String removerUsuario(Long id){
         var usuario = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Usuario não encontrado"));
+                .orElseThrow(() -> new NaoEncontradoException("Usuario não encontrado"));
 
         var temReserva = reservaRepo.existsByUsuarioId(id);
 

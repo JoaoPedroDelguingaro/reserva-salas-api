@@ -2,6 +2,7 @@ package com.jptech.reservas.service;
 
 import com.jptech.reservas.dto.SalaRequest;
 import com.jptech.reservas.dto.SalaResponse;
+import com.jptech.reservas.exception.NaoEncontradoException;
 import com.jptech.reservas.exception.ValidacaoException;
 import com.jptech.reservas.model.Sala;
 import com.jptech.reservas.repository.ReservaRepository;
@@ -26,7 +27,7 @@ public class SalaService {
 
     public SalaResponse buscarSala(Long id) {
         var sala = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Sala não encontrada"));
+                .orElseThrow(() -> new NaoEncontradoException("Sala não encontrada"));
         return new SalaResponse(sala);
     }
 
@@ -41,7 +42,7 @@ public class SalaService {
                   // sem precisar chamar save. Sem a transação, a desativação não seria persistido.
     public String desativarSala(Long id) {
         var sala = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Sala não encontrada"));
+                .orElseThrow(() -> new NaoEncontradoException("Sala não encontrada"));
         sala.desativarSala();
 
         return "Sala " + id + " desativada.";
@@ -51,7 +52,7 @@ public class SalaService {
                   // sem precisar chamar save. Sem a transação, o reativação não seria persistido.
     public String reativarSala(Long id) {
         var sala = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Sala não encontrada"));
+                .orElseThrow(() -> new NaoEncontradoException("Sala não encontrada"));
         sala.reativarSala();
 
         return "Sala " + id + " reativada.";
@@ -60,7 +61,7 @@ public class SalaService {
     @Transactional //garante que checagem e o delete rodem juntos
     public String removerSala(Long id){
         var sala = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Sala não encontrada"));
+                .orElseThrow(() -> new NaoEncontradoException("Sala não encontrada"));
 
         var temReserva = reservaRepo.existsBySalaId(id);
 
