@@ -47,5 +47,11 @@ public class SalaController {
         var response = service.reativarSala(id);
         return ResponseEntity.ok(response);
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> remover(@PathVariable Long id){
+        var response = service.removerSala(id);
+        return ResponseEntity.ok(response);
+    }
 }
 

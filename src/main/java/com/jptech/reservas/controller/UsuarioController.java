@@ -35,9 +35,16 @@ public class UsuarioController {
         var response = service.buscarUsuario(id);
         return ResponseEntity.ok(response);
     }
+
     @PatchMapping("/{id}/atualizar")
     public ResponseEntity<UsuarioResponse> atualizar(@PathVariable Long id, @RequestBody @Valid UsuarioRequest dto){
         var response = service.atualizaUsuario(dto, id);
+        return ResponseEntity.ok(response);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> remover(@PathVariable Long id){
+        var response = service.removerUsuario(id);
         return ResponseEntity.ok(response);
     }
 }
