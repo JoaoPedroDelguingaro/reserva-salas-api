@@ -26,7 +26,7 @@ public class SalaService {
     }
 
     public List<SalaResponse> listarSalas() {
-        return repository.findAll()
+        return repository.findAllByOrderByIdAsc()
                 .stream()
                 .map(SalaResponse::new)
                 .toList();

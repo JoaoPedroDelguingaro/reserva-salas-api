@@ -27,7 +27,7 @@ public class UsuarioService {
     }
 
     public List<UsuarioResponse> listarUsuarios() {
-        return repository.findAll()
+        return repository.findAllByOrderByIdAsc()
                 .stream()
                 .map(UsuarioResponse::new)
                 .toList();

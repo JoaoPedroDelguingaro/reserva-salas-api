@@ -53,7 +53,7 @@ public class ReservaService {
     }
 
     public List<ReservaResponse> listarReservas() {
-        return reservaRepo.findAll()
+        return reservaRepo.findAllByOrderByIdAsc()
                 .stream()
                 .map(ReservaResponse::new)
                 .toList();
