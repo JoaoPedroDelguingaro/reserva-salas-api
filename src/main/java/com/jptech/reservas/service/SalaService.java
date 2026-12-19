@@ -70,7 +70,7 @@ public class SalaService {
         }
 
         repository.delete(sala);
-        return "Sala " + id +" foi removida";
+        return "Sala " + id +" foi removida.";
     }
 }
 
