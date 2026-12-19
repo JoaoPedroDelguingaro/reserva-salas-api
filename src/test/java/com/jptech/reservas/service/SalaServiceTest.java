@@ -76,7 +76,7 @@ public class SalaServiceTest {
     }
 
     @Test
-    void deveLancarExceptionAoTentarQueReativarSalaNaoEncontrada(){
+    void deveLancarExceptionAoTentarReativarSalaNaoEncontrada(){
         BDDMockito.given(salaRepo.findById(99L))
                 .willReturn(Optional.empty());
 
@@ -150,7 +150,5 @@ public class SalaServiceTest {
         BDDMockito.then(salaRepo).should().findById(1L);
         BDDMockito.then(reservaRepo).should().existsBySalaId(1L);
         BDDMockito.then(salaRepo).should().delete(sala);
-
     }
 }
-
