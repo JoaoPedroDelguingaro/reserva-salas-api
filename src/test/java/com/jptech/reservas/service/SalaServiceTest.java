@@ -31,9 +31,6 @@ public class SalaServiceTest {
     @Mock
     private ReservaRepository reservaRepo;
 
-    @Mock
-    private SalaRequest dto;
-
     @Test
     void deveRetornarListaVaziaQuandoNaoHaSalas(){
         BDDMockito.given(salaRepo.findAllByOrderByIdAsc())
@@ -156,12 +153,5 @@ public class SalaServiceTest {
         BDDMockito.then(salaRepo).should().delete(sala);
 
     }
-
-
-
-
-
-
-
 }
 
