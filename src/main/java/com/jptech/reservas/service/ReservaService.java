@@ -51,7 +51,7 @@ public class ReservaService {
 
     public ReservaResponse buscarReserva(Long id) {
         var reserva = reservaRepo.findById(id)
-                .orElseThrow(() -> new ValidacaoException("Reserva não encontrada"));
+                .orElseThrow(() -> new NaoEncontradoException("Reserva não encontrada"));
         return new ReservaResponse(reserva);
     }
 
