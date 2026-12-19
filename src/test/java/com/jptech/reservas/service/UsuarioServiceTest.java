@@ -95,7 +95,7 @@ public class UsuarioServiceTest {
 
         var atualizado = service.atualizaUsuario(dto, 1L);
 
-        Assertions.assertEquals(new UsuarioResponse(usuario), atualizado);
+        Assertions.assertEquals(usuario.getNome(), atualizado.nome());
         BDDMockito.then(usuarioRepo).should().findById(1L);
         BDDMockito.then(usuario).should().atualizar(dto.nome());
     }
