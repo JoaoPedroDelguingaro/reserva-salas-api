@@ -1,6 +1,5 @@
 package com.jptech.reservas.service;
 
-import com.jptech.reservas.dto.SalaRequest;
 import com.jptech.reservas.dto.SalaResponse;
 import com.jptech.reservas.exception.NaoEncontradoException;
 import com.jptech.reservas.exception.ValidacaoException;

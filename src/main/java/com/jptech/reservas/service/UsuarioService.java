@@ -61,7 +61,7 @@ public class UsuarioService {
         }
 
         repository.delete(usuario);
-        return usuario.getNome() + " do id: " + id + " foi removido";
+        return usuario.getNome() + " do id: " + id + " foi removido.";
     }
 }
 
