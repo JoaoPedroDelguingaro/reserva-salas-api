@@ -13,6 +13,7 @@ import com.jptech.reservas.repository.ReservaRepository;
 import com.jptech.reservas.repository.SalaRepository;
 import com.jptech.reservas.repository.UsuarioRepository;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.BDDMockito;
@@ -44,6 +45,7 @@ public class ReservaServiceTest {
     private UsuarioRepository usuarioRepo;
 
     @Test
+    @DisplayName("deve lançar exception ao tentar reservar com uma sala nao encontrada pelo id passado")
     void deveLancarExceptionAoTentarReservarENaoEncontrarSala() {
         var inicio = LocalDateTime.now().plusDays(1);
         var fim = inicio.plusHours(2);
@@ -56,6 +58,7 @@ public class ReservaServiceTest {
     }
 
     @Test
+    @DisplayName("deve lançar exception ao tentar reservar com um usuario nao encontrado pelo id passado")
     void deveLancarExceptionAoTentarReservarENaoEncontrarUsuario() {
         var inicio = LocalDateTime.now().plusDays(1);
         var fim = inicio.plusHours(2);
@@ -72,6 +75,7 @@ public class ReservaServiceTest {
     }
 
     @Test
+    @DisplayName("deve lançar exception ao tentar reservar um sala com horario ocupado")
     void deveLancarExceptionAoTentarReservarHorarioOcupado() {
         var inicio = LocalDateTime.now().plusDays(1);
         var fim = inicio.plusHours(2);
@@ -97,6 +101,8 @@ public class ReservaServiceTest {
     }
 
     @Test
+    @DisplayName("deve reservar uma sala quando sala e usuario forem encontrados pelo " +
+            "id passado e estiver com horario solicitado livre")
     void deveReservarQuandoEncontrarSalaEUsuarioEHorarioLivre(){
         var inicio = LocalDateTime.now().plusDays(1);
         var fim = inicio.plusHours(2);
@@ -131,6 +137,7 @@ public class ReservaServiceTest {
     }
 
     @Test
+    @DisplayName("deve retorna uma lista paginada quando tiver reservas cadastradas")
     void deveListarReservasPaginadas() {
         var inicio = LocalDateTime.now().plusDays(1);
         var fim = inicio.plusHours(2);
@@ -153,6 +160,7 @@ public class ReservaServiceTest {
     }
 
     @Test
+    @DisplayName("deve retorna uma lista paginada vazia quando nao tiver reservas cadastradas")
     void deveRetornarPaginaVaziaQuandoNaoHaReservas() {
         var pageable = PageRequest.of(0, 10);
         Page<Reserva> pageVazia = Page.empty(pageable);
@@ -167,6 +175,7 @@ public class ReservaServiceTest {
     }
 
     @Test
+    @DisplayName("deve lançar exception quando a busca nao encontrar reserva com o id passado")
     void deveLancarExceptionQuandoReservaNaoFoiEncontrada(){
         BDDMockito.given(reservaRepo.findById(1L))
                 .willReturn(Optional.empty());
@@ -175,6 +184,7 @@ public class ReservaServiceTest {
     }
 
     @Test
+    @DisplayName("deve retornar reserva encontrada pelo id passadi")
     void deveRetornarReservaQuandoFoiEncontrada(){
         var inicio = LocalDateTime.now().plusDays(1);
         var fim = inicio.plusHours(2);
@@ -194,6 +204,7 @@ public class ReservaServiceTest {
     }
 
     @Test
+    @DisplayName("deve lançar exception ao tentar cancelar reserva nao encontrada pelo id passado")
     void deveLancarExceptionAoTentarCancelarReservaNaoEncontrada(){
         BDDMockito.given(reservaRepo.findById(99L))
                 .willReturn(Optional.empty());
@@ -202,6 +213,7 @@ public class ReservaServiceTest {
     }
 
     @Test
+    @DisplayName("deve cancelar reserva encontrada pelo id passado")
     void deveCancelarReservaQuandoFoiEncontrada(){
         var inicio = LocalDateTime.now().plusDays(1);
         var fim = inicio.plusHours(2);

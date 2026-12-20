@@ -7,6 +7,7 @@ import com.jptech.reservas.model.Sala;
 import com.jptech.reservas.repository.ReservaRepository;
 import com.jptech.reservas.repository.SalaRepository;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.BDDMockito;
@@ -31,6 +32,7 @@ public class SalaServiceTest {
     private ReservaRepository reservaRepo;
 
     @Test
+    @DisplayName("eve retornar uma lista vazia quando ha salas cadastradas")
     void deveRetornarListaVaziaQuandoNaoHaSalas(){
         BDDMockito.given(salaRepo.findAllByOrderByIdAsc())
                 .willReturn(List.of());
@@ -42,6 +44,7 @@ public class SalaServiceTest {
     }
 
     @Test
+    @DisplayName("deve retornar uma lista de salas quando tiver salas cadastradas")
     void deveRetornarListaDeSalasQuandoTiverSalas(){
         var sala = new Sala(30);
         BDDMockito.given(salaRepo.findAllByOrderByIdAsc())
@@ -56,6 +59,7 @@ public class SalaServiceTest {
 
 
     @Test
+    @DisplayName("deve lançar exception quando a busca nao encontrar sala com o id passado")
     void deveLancarExceptionQuandoSalaNaoFoiEncontrada(){
         BDDMockito.given(salaRepo.findById(1L))
                 .willReturn(Optional.empty());
@@ -64,6 +68,7 @@ public class SalaServiceTest {
     }
 
     @Test
+    @DisplayName("deve retornar sala encontrada pelo id passadi")
     void deveRetornarSalaQuandoFoiEncontrada(){
         var sala = new Sala(30);
         BDDMockito.given(salaRepo.findById(1L))
@@ -76,6 +81,7 @@ public class SalaServiceTest {
     }
 
     @Test
+    @DisplayName("deve lançar exception ao tentar reativar sala nao encontrada pelo id passado")
     void deveLancarExceptionAoTentarReativarSalaNaoEncontrada(){
         BDDMockito.given(salaRepo.findById(99L))
                 .willReturn(Optional.empty());
@@ -84,6 +90,7 @@ public class SalaServiceTest {
     }
 
     @Test
+    @DisplayName("deve reativar sala encontrada pelo id passado")
     void deveReativarSalaQuandoEncontrada(){
         var sala = Mockito.mock(Sala.class);
         BDDMockito.given(salaRepo.findById(1L))
@@ -97,6 +104,7 @@ public class SalaServiceTest {
     }
 
     @Test
+    @DisplayName("deve lançar exception ao tentar desativar sala nao encontrada pelo id passado")
     void deveLancarExceptionAoTentarDesativarSalaNaoEncontrada(){
         BDDMockito.given(salaRepo.findById(99L))
                 .willReturn(Optional.empty());
@@ -105,6 +113,7 @@ public class SalaServiceTest {
     }
 
     @Test
+    @DisplayName("deve desativar sala encontrada pelo id passado")
     void deveDesativarSalaQuandoEncontrada(){
         var sala = Mockito.mock(Sala.class);
         BDDMockito.given(salaRepo.findById(1L))
@@ -118,6 +127,7 @@ public class SalaServiceTest {
     }
 
     @Test
+    @DisplayName("deve lançar exception ao tentar remover sala nao encontrada pelo id passado")
     void deveLancarExceptionAoTentarRemoverSalaNaoEncontrada(){
         BDDMockito.given(salaRepo.findById(99L))
                 .willReturn(Optional.empty());
@@ -126,6 +136,7 @@ public class SalaServiceTest {
     }
 
     @Test
+    @DisplayName("deve lançar exception ao remover sala com reserva cadastrada")
     void deveLancarExceptionAoTentarRemoverSalaComReserva(){
         var sala = new Sala(30);
         BDDMockito.given(salaRepo.findById(1L))
@@ -137,6 +148,7 @@ public class SalaServiceTest {
     }
 
     @Test
+    @DisplayName("deve remover sala quando for encontrada pelo e id passado e nao tiver reservas cadastradas")
     void deveRemoverSalaQuandoEncontradaENaoTiverReserva(){
         var sala = new Sala(30);
         BDDMockito.given(salaRepo.findById(1L))

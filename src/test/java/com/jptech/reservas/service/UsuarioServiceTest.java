@@ -8,6 +8,7 @@ import com.jptech.reservas.model.Usuario;
 import com.jptech.reservas.repository.ReservaRepository;
 import com.jptech.reservas.repository.UsuarioRepository;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.BDDMockito;
@@ -31,6 +32,7 @@ public class UsuarioServiceTest {
     private ReservaRepository reservaRepo;
 
     @Test
+    @DisplayName("deve retornar uma lista vazia quando ha usuarios cadastrados")
     void deveRetornarListaVaziaQuandoNaoHaUsuarios() {
         BDDMockito.given(usuarioRepo.findAllByOrderByIdAsc())
                 .willReturn(List.of());
@@ -42,6 +44,7 @@ public class UsuarioServiceTest {
     }
 
     @Test
+    @DisplayName("deve retornar uma lista de usuarios quando tiver usuarios cadastrados")
     void deveRetornarListaDeUsuariosQuandoTiverUsuarios() {
         var usuario = new Usuario("Maria");
         BDDMockito.given(usuarioRepo.findAllByOrderByIdAsc())
@@ -55,6 +58,7 @@ public class UsuarioServiceTest {
     }
 
     @Test
+    @DisplayName("deve lançar exception quando a busca nao encontrar usuario com o id passado")
     void deveLancarExceptionQuandoUsuarioNaoFoiEncontrado() {
         BDDMockito.given(usuarioRepo.findById(99L))
                 .willReturn(Optional.empty());
@@ -63,6 +67,7 @@ public class UsuarioServiceTest {
     }
 
     @Test
+    @DisplayName("deve retornar usuario encontrado pelo id passadi")
     void deveRetornarUsuarioQuandoFoiEncontrado() {
         var usuario = new Usuario("Maria");
         BDDMockito.given(usuarioRepo.findById(1L))
@@ -75,6 +80,7 @@ public class UsuarioServiceTest {
     }
 
     @Test
+    @DisplayName("deve lançar exception ao tentar atualizar usuario nao encontrado pelo id passado")
     void deveLancarExceptionAoTentarAtualizarUsuarioNaoEncontrado() {
         var dto = new UsuarioRequest("Jaqueline");
 
@@ -86,6 +92,7 @@ public class UsuarioServiceTest {
     }
 
     @Test
+    @DisplayName("deve atualizar usuario quando encontrado pelo id passado")
     void deveAtualizarUsuarioQuandoEncontrado() {
         var dto = new UsuarioRequest("Jaqueline");
         var usuario = Mockito.spy(new Usuario("Maria"));
@@ -101,6 +108,7 @@ public class UsuarioServiceTest {
     }
 
     @Test
+    @DisplayName("deve lançar exception ao tentar remover usuario nao encontrado pelo id passado")
     void deveLancarExceptionAoTentarRemoverUsuarioNaoEncontrado() {
         BDDMockito.given(usuarioRepo.findById(99L))
                 .willReturn(Optional.empty());
@@ -109,6 +117,7 @@ public class UsuarioServiceTest {
     }
 
     @Test
+    @DisplayName("deve lançar exception ao remover usuario com reserva cadastrada")
     void deveLancarExceptionAoTentarRemoverUsuarioComReserva() {
         var usuario = new Usuario("Maria");
         BDDMockito.given(usuarioRepo.findById(1L))
@@ -120,6 +129,7 @@ public class UsuarioServiceTest {
     }
 
     @Test
+    @DisplayName("deve remover usuario quando for encontrado pelo e id passado e nao tiver reservas cadastradas")
     void deveRemoverUsuarioQuandoEncontradaENaoTiverReserva() {
         var usuario = new Usuario("Maria");
         BDDMockito.given(usuarioRepo.findById(1L))

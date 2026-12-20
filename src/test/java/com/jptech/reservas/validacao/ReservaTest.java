@@ -6,6 +6,7 @@ import com.jptech.reservas.model.Sala;
 import com.jptech.reservas.model.StatusReserva;
 import com.jptech.reservas.model.Usuario;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.BDDMockito;
 import org.mockito.Mockito;
@@ -15,6 +16,7 @@ import java.time.LocalDateTime;
 public class ReservaTest {
 
     @Test
+    @DisplayName("deve lançar exception ao tentar criar reserva com sala inativa")
     void deveLancarExceptionAoTentarCriarReservaComSalaInativa(){
         var inicio = LocalDateTime.now().plusDays(1);
         var fim = inicio.plusHours(2);
@@ -27,6 +29,7 @@ public class ReservaTest {
     }
 
     @Test
+    @DisplayName("deve lançar exception ao tentar criar reserva com inicio depois do fim")
     void deveLancarExceptionAoTentarCriarReservaFimAntesDoInicio(){
         var fim = LocalDateTime.now().plusDays(1);
         var inicio = fim.plusHours(2);
@@ -40,6 +43,7 @@ public class ReservaTest {
     }
 
     @Test
+    @DisplayName("deve criar reserva ativa com sala ativa e inicio antes do fim")
     void deveCriarReservaComSalaAtivaEInicioAntesDoFim(){
         var inicio = LocalDateTime.now().plusDays(1);
         var fim = inicio.plusHours(2);
