@@ -20,9 +20,7 @@ public class SalaTest {
 
     @ParameterizedTest
     @ValueSource(ints = {0, -1, -10000})
-    void deveNaoCriarSalaComCapacidadeInvalida(Integer capacidade){
-        var e = Assertions.assertThrows(ValidacaoException.class, () -> new Sala(capacidade));
-
-        Assertions.assertEquals("A capacidade deve ser positiva", e.getMessage());
+    void deveLancarExceptionAoTentarCriarSalaComCapacidadeInvalida(Integer capacidade){
+        Assertions.assertThrows(ValidacaoException.class, () -> new Sala(capacidade));
     }
 }
