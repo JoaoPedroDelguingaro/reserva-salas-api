@@ -49,12 +49,18 @@ public class ReservaService {
         return new ReservaResponse(reservaRepo.save(reserva));
     }
 
+    // Transação somente leitura: o DTO acessa sala e usuário (LAZY),
+    // que só carregam com a sessão do Hibernate aberta.
+    @Transactional(readOnly = true)
     public ReservaResponse buscarReserva(Long id) {
         var reserva = reservaRepo.findById(id)
                 .orElseThrow(() -> new NaoEncontradoException("Reserva não encontrada"));
         return new ReservaResponse(reserva);
     }
 
+    // Transação somente leitura: o DTO acessa sala e usuário (LAZY),
+    // que só carregam com a sessão do Hibernate aberta.
+    @Transactional(readOnly = true)
     public Page<ReservaResponse> listarReservas(Pageable pageable) {
         return reservaRepo.findAll(pageable).map(ReservaResponse::new);
     }
@@ -70,4 +76,3 @@ public class ReservaService {
         return new ReservaResponse(reserva);
     }
 }
-

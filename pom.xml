@@ -8,7 +8,7 @@
 		<version>4.2.0</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>cpm.jptech</groupId>
+	<groupId>com.jptech</groupId>
 	<artifactId>reservas</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name/>
