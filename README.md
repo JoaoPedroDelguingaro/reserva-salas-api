@@ -58,11 +58,8 @@ A regra existe em dois lugares, e os dois usam as mesmas comparações estritas:
 |---|---|
 | `ATIVA` | Reserva válida. Entra na checagem de conflito. |
 | `CANCELADA` | Reserva cancelada. **Não** entra na checagem de conflito. |
-| `ENCERRADA` | Reserva já concluída. |
 
 Transição principal: `ATIVA → CANCELADA`. Apenas reservas `CANCELADA` são ignoradas na checagem de conflito.
-
-<!-- TODO: se houver regra para ENCERRADA (quem encerra e quando), descrever aqui. Se o status não for usado, remover a linha da tabela. -->
 
 ## 🧭 Decisões de projeto
 
@@ -72,8 +69,6 @@ Transição principal: `ATIVA → CANCELADA`. Apenas reservas `CANCELADA` são i
 - **Validação em camadas:** o Bean Validation nos DTOs barra entradas inválidas na API, e as validações de domínio nas entidades garantem que nenhum objeto inválido seja criado.
 - **Transações nos services:** métodos que alteram entidades são `@Transactional`, para o Hibernate gravar as mudanças. A criação de reserva lê o conflito e grava na mesma transação.
 - **Paginação:** a listagem de reservas é paginada (`page`, `size` e `sort`).
-
-<!-- TODO: descrever a decisão de lazy/eager nas associações de Reserva (sala e usuario) e o motivo. -->
 
 ## 🏗️ Arquitetura
 
@@ -218,8 +213,6 @@ Listagem paginada: `GET /reservas?page=0&size=10&sort=id,desc`. O padrão é pá
 
 O campo `campo` só aparece quando o erro está ligado a um campo específico.
 
-<!-- TODO: se o conflito de horário ou a remoção com reservas devolverem 409, acrescentar a linha na tabela acima. -->
-
 ## 📬 Testando com Postman
 
 A coleção está em [`reservas.postman_collection.json`](reservas.postman_collection.json).
@@ -255,8 +248,7 @@ Os testes de unidade cobrem:
 │   ├── dto
 │   └── exception
 ├── src/test
-├── postman
-│   └── reservas.postman_collection.json
+├──  reservas.postman_collection.json
 ├── Dockerfile
 ├── docker-compose.yml
 └── .env.example
